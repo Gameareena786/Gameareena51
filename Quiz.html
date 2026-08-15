@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GameArena Kids Quiz</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,#dbeafe,#fef3c7,#dcfce7);
+  color:#172554;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:650px;
+  margin:auto;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.logo{
+  font-size:38px;
+  font-weight:900;
+  color:#2563eb;
+  text-shadow:2px 3px 0 #bfdbfe;
+}
+
+.subtitle{
+  margin-top:6px;
+  font-size:18px;
+  font-weight:bold;
+  color:#475569;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.score-box,
+.question-box{
+  flex:1;
+  background:white;
+  border-radius:18px;
+  padding:12px;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(15,23,42,.10);
+  font-weight:bold;
+}
+
+.score-number{
+  color:#f59e0b;
+  font-size:22px;
+}
+
+.progress-area{
+  margin-bottom:18px;
+}
+
+.progress-text{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.progress-bar{
+  width:100%;
+  height:12px;
+  background:#e2e8f0;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:1%;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  border-radius:20px;
+  transition:.3s;
+}
+
+.quiz-card{
+  background:white;
+  border-radius:28px;
+  padding:25px 20px;
+  box-shadow:0 10px 30px rgba(15,23,42,.13);
+}
+
+.subject{
+  display:inline-block;
+  background:#ede9fe;
+  color:#6d28d9;
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+.question{
+  font-size:25px;
+  line-height:1.5;
+  font-weight:900;
+  margin-bottom:22px;
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.option{
+  width:100%;
+  min-height:60px;
+  border:3px solid #bfdbfe;
+  border-radius:18px;
+  background:#eff6ff;
+  color:#1e3a8a;
+  font-size:19px;
+  font-weight:bold;
+  cursor:pointer;
+  padding:13px 15px;
+}
+
+.option:hover{
+  background:#dbeafe;
+  border-color:#60a5fa;
+}
+
+.option.correct{
+  background:#dcfce7;
+  border-color:#22c55e;
+  color:#166534;
+}
+
+.option.wrong{
+  background:#fee2e2;
+  border-color:#ef4444;
+  color:#991b1b;
+}
+
+.option:disabled{
+  cursor:not-allowed;
+}
+
+.result{
+  min-height:30px;
+  text-align:center;
+  margin-top:18px;
+  font-size:19px;
+  font-weight:900;
+  line-height:1.5;
+}
+
+.next-btn{
+  display:none;
+  width:100%;
+  margin-top:18px;
+  padding:15px;
+  border:0;
+  border-radius:18px;
+  background:#2563eb;
+  color:white;
+  font-size:20px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 5px 0 #1d4ed8;
+}
+
+.final-screen{
+  display:none;
+  text-align:center;
+  background:white;
+  border-radius:28px;
+  padding:35px 20px;
+  box-shadow:0 10px 30px rgba(15,23,42,.13);
+}
+
+.trophy{
+  font-size:70px;
+}
+
+.final-title{
+  font-size:30px;
+  margin:10px 0;
+  color:#2563eb;
+}
+
+.final-score{
+  font-size:25px;
+  font-weight:900;
+  color:#f59e0b;
+  margin:15px 0;
+}
+
+.final-message{
+  font-size:19px;
+  font-weight:bold;
+  color:#475569;
+  margin-bottom:22px;
+}
+
+.play-again{
+  border:0;
+  padding:15px 30px;
+  border-radius:18px;
+  background:#22c55e;
+  color:white;
+  font-size:19px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.home-btn{
+  display:block;
+  text-align:center;
+  margin-top:18px;
+  padding:13px;
+  border-radius:17px;
+  background:white;
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+@media(max-width:500px){
+
+  body{
+    padding:12px;
+  }
+
+  .logo{
+    font-size:31px;
+  }
+
+  .subtitle{
+    font-size:15px;
+  }
+
+  .quiz-card{
+    padding:20px 15px;
+  }
+
+  .question{
+    font-size:22px;
+  }
+
+  .option{
+    font-size:18px;
+    min-height:58px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">🎮 GameArena</div>
+    <div class="subtitle">Kids Quiz • Prep to Class 5</div>
+  </div>
+
+  <div class="topbar">
+
+    <div class="question-box">
+      Question
+      <div id="questionNumber">1 / 100</div>
+    </div>
+
+    <div class="score-box">
+      ⭐ Score
+      <div class="score-number" id="score">0</div>
+    </div>
+
+  </div>
+
+  <div class="progress-area">
+
+    <div class="progress-text">
+      <span>Quiz Progress</span>
+      <span id="progressPercent">1%</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+  </div>
+
+  <div class="quiz-card" id="quizCard">
+
+    <div class="subject" id="subject">
+      Pakistan Studies
+    </div>
+
+    <div class="question" id="question">
+      Question will appear here
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="result" id="result"></div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+      Next Question ➡️
+    </button>
+
+  </div>
+
+  <div class="final-screen" id="finalScreen">
+
+    <div class="trophy">🏆</div>
+
+    <div class="final-title">
+      Quiz Complete!
+    </div>
+
+    <div class="final-score" id="finalScore">
+      Your Score: 0 / 1000
+    </div>
+
+    <div class="final-message" id="finalMessage">
+      Great Job!
+    </div>
+
+    <button class="play-again" onclick="restartQuiz()">
+      🔄 Play Again
+    </button>
+
+  </div>
+
+  <a href="index.html" class="home-btn">
+    🏠 Back to GameArena
+  </a>
+
+</div>
+
+<script>
+
+/* =====================================
+   GAMEARENA - 100 QUIZ QUESTIONS
+   ===================================== */
+
+const questions = [
+
+/* PAKISTAN STUDIES 1-25 */
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا دارالحکومت کون سا شہر ہے؟",
+options:["کراچی","اسلام آباد","لاہور","پشاور"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کب آزاد ہوا؟",
+options:["14 اگست 1947","23 مارچ 1940","14 اگست 1948","15 اگست 1947"],
+answer:0
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کے بانی کون ہیں؟",
+options:["علامہ اقبال","قائداعظم محمد علی جناح","لیاقت علی خان","سر سید احمد خان"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا قومی پھول کون سا ہے؟",
+options:["گلاب","چنبیلی","نرگس","سورج مکھی"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا قومی جانور کون سا ہے؟",
+options:["شیر","مارخور","ہرن","چیتا"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا قومی کھیل عام طور پر کس کھیل کو کہا جاتا ہے؟",
+options:["کرکٹ","فٹبال","ہاکی","کبڈی"],
+answer:2
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا قومی پرندہ کون سا ہے؟",
+options:["شاہین","چکور","طوطا","کبوتر"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کی قومی زبان کون سی ہے؟",
+options:["پنجابی","سندھی","اردو","انگریزی"],
+answer:2
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا سب سے بڑا شہر کون سا ہے؟",
+options:["لاہور","کراچی","اسلام آباد","کوئٹہ"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"رقبے کے لحاظ سے پاکستان کا سب سے بڑا صوبہ کون سا ہے؟",
+options:["پنجاب","سندھ","بلوچستان","خیبر پختونخوا"],
+answer:2
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان میں کتنے صوبے ہیں؟",
+options:["2","3","4","5"],
+answer:2
+},
+
+{
+subject:"Pakistan Studies",
+q:"مینارِ پاکستان کس شہر میں ہے؟",
+options:["کراچی","لاہور","اسلام آباد","ملتان"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"قائداعظم محمد علی جناح کی پیدائش کب ہوئی؟",
+options:["25 دسمبر 1876","14 اگست 1947","23 مارچ 1940","9 نومبر 1877"],
+answer:0
+},
+
+{
+subject:"Pakistan Studies",
+q:"علامہ اقبال کو کس نام سے بھی یاد کیا جاتا ہے؟",
+options:["شاعرِ مشرق","بابائے قوم","مصورِ پاکستان","فاتحِ پاکستان"],
+answer:0
+},
+
+{
+subject:"Pakistan Studies",
+q:"یومِ پاکستان کب منایا جاتا ہے؟",
+options:["14 اگست","23 مارچ","25 دسمبر","6 ستمبر"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا سب سے لمبا دریا کون سا ہے؟",
+options:["راوی","چناب","دریائے سندھ","ستلج"],
+answer:2
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا سب سے بلند پہاڑ کون سا ہے؟",
+options:["نانگا پربت","K2","راکا پوشی","تریچ میر"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"K2 دنیا کا کون سا بلند ترین پہاڑ ہے؟",
+options:["پہلا","دوسرا","تیسرا","چوتھا"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا قومی درخت کون سا ہے؟",
+options:["دیودار","شیشم","نیم","چنار"],
+answer:0
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کی کرنسی کیا ہے؟",
+options:["روپیہ","ریال","دینار","ڈالر"],
+answer:0
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا یومِ دفاع کب منایا جاتا ہے؟",
+options:["6 ستمبر","14 اگست","23 مارچ","25 دسمبر"],
+answer:0
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کے پہلے گورنر جنرل کون تھے؟",
+options:["لیاقت علی خان","محمد علی جناح","ایوب خان","اسکندر مرزا"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کے پہلے وزیر اعظم کون تھے؟",
+options:["لیاقت علی خان","قائداعظم","ذوالفقار علی بھٹو","ایوب خان"],
+answer:0
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا قومی پھل کون سا ہے؟",
+options:["سیب","آم","کیلا","مالٹا"],
+answer:1
+},
+
+{
+subject:"Pakistan Studies",
+q:"پاکستان کا قومی پرچم کن رنگوں پر مشتمل ہے؟",
+options:["سبز اور سفید","نیلا اور سفید","سرخ اور سفید","پیلا اور سبز"],
+answer:0
+},
+
+/* ISLAMIYAT 26-50 */
+
+{
+subject:"Islamiyat",
+q:"اسلام کے کتنے بنیادی ارکان ہیں؟",
+options:["3","4","5","6"],
+answer:2
+},
+
+{
+subject:"Islamiyat",
+q:"مسلمان دن میں کتنی فرض نمازیں ادا کرتے ہیں؟",
+options:["3","4","5","6"],
+answer:2
+},
+
+{
+subject:"Islamiyat",
+q:"اسلامی سال کا پہلا مہینہ کون سا ہے؟",
+options:["رمضان","محرم","شوال","رجب"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"قرآن مجید کس زبان میں نازل ہوا؟",
+options:["فارسی","اردو","عربی","ترکی"],
+answer:2
+},
+
+{
+subject:"Islamiyat",
+q:"رمضان المبارک میں مسلمان کون سی عبادت کرتے ہیں؟",
+options:["روزہ","صرف حج","صرف قربانی","صرف سفر"],
+answer:0
+},
+
+{
+subject:"Islamiyat",
+q:"اسلام کے آخری نبی کون ہیں؟",
+options:["حضرت موسیٰؑ","حضرت عیسیٰؑ","حضرت ابراہیمؑ","حضرت محمد ﷺ"],
+answer:3
+},
+
+{
+subject:"Islamiyat",
+q:"قرآن مجید میں کتنی سورتیں ہیں؟",
+options:["110","112","114","116"],
+answer:2
+},
+
+{
+subject:"Islamiyat",
+q:"قرآن مجید کی پہلی سورت کون سی ہے؟",
+options:["البقرہ","الفاتحہ","الناس","الاخلاص"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"قرآن مجید کی سب سے بڑی سورت کون سی ہے؟",
+options:["الفاتحہ","البقرہ","الناس","یٰسین"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"قرآن مجید کی سب سے چھوٹی سورت کون سی ہے؟",
+options:["الکوثر","الفلق","الناس","الاخلاص"],
+answer:0
+},
+
+{
+subject:"Islamiyat",
+q:"زکوٰۃ اسلام کا کون سا رکن ہے؟",
+options:["پہلا","دوسرا","تیسرا","چوتھا"],
+answer:2
+},
+
+{
+subject:"Islamiyat",
+q:"حج کس اسلامی مہینے میں ادا کیا جاتا ہے؟",
+options:["رمضان","شوال","ذوالحجہ","محرم"],
+answer:2
+},
+
+{
+subject:"Islamiyat",
+q:"عید الفطر کس مہینے کے بعد آتی ہے؟",
+options:["رمضان","محرم","رجب","شعبان"],
+answer:0
+},
+
+{
+subject:"Islamiyat",
+q:"مسلمانوں کی نماز کا رخ کس طرف ہوتا ہے؟",
+options:["مدینہ","مکہ مکرمہ","یروشلم","لاہور"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"خانہ کعبہ کس شہر میں ہے؟",
+options:["مدینہ منورہ","مکہ مکرمہ","طائف","جدہ"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"مسجد نبوی ﷺ کس شہر میں ہے؟",
+options:["مکہ مکرمہ","مدینہ منورہ","جدہ","طائف"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"پہلی وحی کس غار میں نازل ہوئی؟",
+options:["غارِ ثور","غارِ حرا","غارِ احد","غارِ نور"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"پہلی وحی کس فرشتے کے ذریعے آئی؟",
+options:["حضرت میکائیلؑ","حضرت اسرافیلؑ","حضرت جبرائیلؑ","حضرت عزرائیلؑ"],
+answer:2
+},
+
+{
+subject:"Islamiyat",
+q:"اسلامی کیلنڈر کو کیا کہا جاتا ہے؟",
+options:["شمسی کیلنڈر","ہجری کیلنڈر","عیسوی کیلنڈر","رومی کیلنڈر"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"اذان کس عبادت کے لیے دی جاتی ہے؟",
+options:["نماز","روزہ","حج","زکوٰۃ"],
+answer:0
+},
+
+{
+subject:"Islamiyat",
+q:"اسلام میں روزہ کس مہینے میں فرض ہے؟",
+options:["محرم","رمضان","شوال","رجب"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"شبِ قدر کس مہینے میں آتی ہے؟",
+options:["رمضان","محرم","شوال","صفر"],
+answer:0
+},
+
+{
+subject:"Islamiyat",
+q:"نبی کریم ﷺ کی ولادت کس شہر میں ہوئی؟",
+options:["مدینہ","مکہ مکرمہ","طائف","کوفہ"],
+answer:1
+},
+
+{
+subject:"Islamiyat",
+q:"نبی کریم ﷺ نے ہجرت کہاں کی؟",
+options:["مکہ سے مدینہ","مدینہ سے مکہ","مکہ سے طائف","مدینہ سے شام"],
+answer:0
+},
+
+{
+subject:"Islamiyat",
+q:"صدقہ دینے کا مقصد کیا ہے؟",
+options:["مدد اور نیکی","دولت جمع کرنا","مشہور ہونا","سفر کرنا"],
+answer:0
+},
+
+/* SOCIAL STUDIES 51-75 */
+
+{
+subject:"Social Studies",
+q:"Traffic signal میں سرخ بتی کا مطلب کیا ہے؟",
+options:["چلیں","رکیں","تیز چلیں","واپس جائیں"],
+answer:1
+},
+
+{
+subject:"Social Studies",
+q:"Traffic signal میں سبز بتی کا مطلب کیا ہے؟",
+options:["رکیں","چلیں","واپس جائیں","سو جائیں"],
+answer:1
+},
+
+{
+subject:"Social Studies",
+q:"اچھا شہری کیا کرتا ہے؟",
+options:["قوانین کی پابندی","کچرا سڑک پر پھینکتا ہے","دوسروں کو تنگ کرتا ہے","قوانین توڑتا ہے"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"اسکول میں ہمیں کیا سیکھنے کا موقع ملتا ہے؟",
+options:["تعلیم","صرف خریداری","صرف سفر","صرف آرام"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"ہسپتال میں عام طور پر کون کام کرتے ہیں؟",
+options:["ڈاکٹر اور نرسیں","صرف کسان","صرف ڈرائیور","صرف کھلاڑی"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"پولیس کا بنیادی کام کیا ہے؟",
+options:["امن و امان قائم رکھنا","کھانا پکانا","کپڑے بنانا","مکان بنانا"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"کسان عام طور پر کیا پیدا کرتا ہے؟",
+options:["فصلیں","کمپیوٹر","گاڑیاں","موبائل"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"ہمیں کچرا کہاں پھینکنا چاہیے؟",
+options:["سڑک پر","Dustbin میں","دریا میں","پارک میں"],
+answer:1
+},
+
+{
+subject:"Social Studies",
+q:"سڑک پار کرتے وقت ہمیں کیا استعمال کرنا چاہیے؟",
+options:["Zebra Crossing","گھاس","نہر","چھت"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"تعلیم حاصل کرنے کی جگہ کو کیا کہتے ہیں؟",
+options:["اسکول","ہسپتال","بازار","پارک"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"پودوں کو بڑھنے کے لیے کس چیز کی ضرورت ہوتی ہے؟",
+options:["پانی اور روشنی","صرف پتھر","صرف پلاسٹک","صرف لوہا"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"ماحول کو صاف رکھنا کس کی ذمہ داری ہے؟",
+options:["صرف حکومت کی","صرف بچوں کی","سب کی","کسی کی نہیں"],
+answer:2
+},
+
+{
+subject:"Social Studies",
+q:"کتابیں پڑھنے کی جگہ کو کیا کہتے ہیں؟",
+options:["Library","Hospital","Market","Airport"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"شہریوں کو ملک کے قوانین کا کیا کرنا چاہیے؟",
+options:["احترام اور پابندی","نظر انداز","توڑنا","چھپانا"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"نقشہ ہمیں کس چیز کے بارے میں معلومات دیتا ہے؟",
+options:["مقامات","صرف کھانے","صرف کپڑے","صرف جانور"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"پانی کو ضائع کرنے کے بجائے کیا کرنا چاہیے؟",
+options:["بچانا چاہیے","زیادہ بہانا چاہیے","سڑک پر ڈالنا چاہیے","پھینک دینا چاہیے"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"سڑک پر گاڑی چلاتے وقت کس چیز کی پابندی ضروری ہے؟",
+options:["Traffic Rules","کھیل کے اصول","کھانے کے اصول","اسکول کے اوقات"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"پارک میں کچرا پھینکنا کیسا عمل ہے؟",
+options:["اچھا","غلط","ضروری","مزاحیہ"],
+answer:1
+},
+
+{
+subject:"Social Studies",
+q:"درخت ہمارے ماحول کے لیے کیسے فائدہ مند ہیں؟",
+options:["ہوا صاف کرتے ہیں","آلودگی بڑھاتے ہیں","شور پیدا کرتے ہیں","پانی ختم کرتے ہیں"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"پانی کا اہم ذریعہ کون سا ہے؟",
+options:["دریا","پلاسٹک","موبائل","کمپیوٹر"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"آگ لگنے کی صورت میں کس ادارے سے مدد لی جاتی ہے؟",
+options:["Fire Brigade","Library","School","Market"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"ڈاکٹر کا بنیادی کام کیا ہے؟",
+options:["مریضوں کا علاج","گاڑی چلانا","مکان بنانا","فصل کاٹنا"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"استاد کا بنیادی کام کیا ہے؟",
+options:["تعلیم دینا","مریضوں کا علاج","گاڑی چلانا","فصل اگانا"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"ہمیں دوسروں کے ساتھ کیسا سلوک کرنا چاہیے؟",
+options:["احترام سے","بدتمیزی سے","غصے سے","نفرت سے"],
+answer:0
+},
+
+{
+subject:"Social Studies",
+q:"ملک کی ترقی میں کون کردار ادا کرتا ہے؟",
+options:["تمام شہری","صرف بچے","صرف استاد","صرف ڈاکٹر"],
+answer:0
+},
+
+/* GENERAL KNOWLEDGE 76-100 */
+
+{
+subject:"General Knowledge",
+q:"دنیا کا سب سے بڑا براعظم کون سا ہے؟",
+options:["افریقہ","ایشیا","یورپ","آسٹریلیا"],
+answer:1
+},
+
+{
+subject:"General Knowledge",
+q:"سورج کس سمت سے طلوع ہوتا ہے؟",
+options:["مغرب","شمال","مشرق","جنوب"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"ایک ہفتے میں کتنے دن ہوتے ہیں؟",
+options:["5","6","7","8"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"پانی کا کیمیائی فارمولا کیا ہے؟",
+options:["CO2","O2","H2O","NaCl"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"زمین کا قدرتی satellite کون سا ہے؟",
+options:["سورج","چاند","مریخ","زہرہ"],
+answer:1
+},
+
+{
+subject:"General Knowledge",
+q:"ایک سال میں کتنے مہینے ہوتے ہیں؟",
+options:["10","11","12","13"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"سورج ایک کیا ہے؟",
+options:["ستارہ","سیارہ","سیٹلائٹ","کہکشاں"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"زمین کس کے گرد چکر لگاتی ہے؟",
+options:["چاند","سورج","مریخ","زحل"],
+answer:1
+},
+
+{
+subject:"General Knowledge",
+q:"انسان سانس لینے کے لیے کون سی گیس استعمال کرتا ہے؟",
+options:["آکسیجن","کاربن ڈائی آکسائیڈ","ہائیڈروجن","ہیلیم"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"دنیا کا سب سے بڑا سمندر کون سا ہے؟",
+options:["بحر اوقیانوس","بحر ہند","بحرالکاہل","بحیرہ عرب"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"قوسِ قزح میں عام طور پر کتنے رنگ ہوتے ہیں؟",
+options:["5","6","7","8"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"ایک درجن میں کتنی چیزیں ہوتی ہیں؟",
+options:["10","11","12","13"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"انسان کے کتنے ہاتھ ہوتے ہیں؟",
+options:["1","2","3","4"],
+answer:1
+},
+
+{
+subject:"General Knowledge",
+q:"پانی جم کر کیا بنتا ہے؟",
+options:["برف","بھاپ","دھواں","نمک"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"پانی گرم ہونے پر کیا بن سکتا ہے؟",
+options:["برف","بھاپ","پتھر","مٹی"],
+answer:1
+},
+
+{
+subject:"General Knowledge",
+q:"درخت کا کون سا حصہ زمین کے اندر ہوتا ہے؟",
+options:["جڑ","پھول","پتے","شاخ"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"کمپیوٹر میں لکھنے کے لیے کیا استعمال کرتے ہیں؟",
+options:["Keyboard","Speaker","Printer","Monitor"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"کمپیوٹر کی screen کو کیا کہتے ہیں؟",
+options:["Monitor","Keyboard","Mouse","Printer"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"ہوا میں اڑنے والی سواری کون سی ہے؟",
+options:["ہوائی جہاز","کشتی","ٹرین","سائیکل"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"پانی میں چلنے والی سواری کون سی ہے؟",
+options:["کشتی","ہوائی جہاز","بس","سائیکل"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"دن کے بعد کیا آتا ہے؟",
+options:["رات","صبح","دوپہر","دن"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"رات کو آسمان پر کیا نظر آتا ہے؟",
+options:["چاند اور ستارے","صرف سورج","صرف بادل","صرف درخت"],
+answer:0
+},
+
+{
+subject:"General Knowledge",
+q:"ایک دن میں کتنے گھنٹے ہوتے ہیں؟",
+options:["12","18","24","30"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"ایک گھنٹے میں کتنے منٹ ہوتے ہیں؟",
+options:["30","45","60","90"],
+answer:2
+},
+
+{
+subject:"General Knowledge",
+q:"ایک منٹ میں کتنے سیکنڈ ہوتے ہیں؟",
+options:["30","45","60","100"],
+answer:2
+}
+
+];
+
+
+/* =====================================
+   RANDOM SHUFFLE
+   ===================================== */
+
+function shuffleArray(array){
+
+  for(let i=array.length-1;i>0;i--){
+
+    const j=Math.floor(Math.random()*(i+1));
+
+    [array[i],array[j]]=[array[j],array[i]];
+
+  }
+
+}
+
+
+/* =====================================
+   QUIZ VARIABLES
+   ===================================== */
+
+let quizQuestions=[];
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+
+/* =====================================
+   START QUIZ
+   ===================================== */
+
+function startQuiz(){
+
+  quizQuestions=questions.map(function(q){
+
+    return{
+      subject:q.subject,
+      q:q.q,
+      options:[...q.options],
+      answer:q.answer
+    };
+
+  });
+
+
+  /* Questions random */
+
+  shuffleArray(quizQuestions);
+
+
+  /* Options random */
+
+  quizQuestions.forEach(function(q){
+
+    const correctAnswer=q.options[q.answer];
+
+    shuffleArray(q.options);
+
+    q.answer=q.options.indexOf(correctAnswer);
+
+  });
+
+
+  currentQuestion=0;
+  score=0;
+  answered=false;
+
+  document.getElementById("finalScreen").style.display="none";
+
+  document.getElementById("quizCard").style.display="block";
+
+  showQuestion();
+
+}
+
+
+/* =====================================
+   SHOW QUESTION
+   ===================================== */
+
+function showQuestion(){
+
+  answered=false;
+
+  const q=quizQuestions[currentQuestion];
+
+  document.getElementById("questionNumber").textContent=
+    (currentQuestion+1)+" / "+quizQuestions.length;
+
+  document.getElementById("score").textContent=score;
+
+  document.getElementById("subject").textContent=q.subject;
+
+  document.getElementById("question").textContent=q.q;
+
+  document.getElementById("result").textContent="";
+
+  document.getElementById("nextBtn").style.display="none";
+
+
+  const progress=
+    ((currentQuestion+1)/quizQuestions.length)*100;
+
+  document.getElementById("progressFill").style.width=
+    progress+"%";
+
+  document.getElementById("progressPercent").textContent=
+    Math.round(progress)+"%";
+
+
+  const optionsContainer=
+    document.getElementById("options");
+
+  optionsContainer.innerHTML="";
+
+
+  q.options.forEach(function(optionText,index){
+
+    const button=document.createElement("button");
+
+    button.className="option";
+
+    button.textContent=optionText;
+
+    button.onclick=function(){
+
+      checkAnswer(index,button);
+
+    };
+
+    optionsContainer.appendChild(button);
+
+  });
+
+}
+
+
+/* =====================================
+   CHECK ANSWER
+   ===================================== */
+
+function checkAnswer(selected,clickedButton){
+
+  if(answered)return;
+
+  answered=true;
+
+  const q=quizQuestions[currentQuestion];
+
+  const buttons=document.querySelectorAll(".option");
+
+
+  buttons.forEach(function(button){
+
+    button.disabled=true;
+
+  });
+
+
+  if(selected===q.answer){
+
+    score+=10;
+
+    clickedButton.classList.add("correct");
+
+    document.getElementById("score").textContent=score;
+
+    document.getElementById("result").textContent=
+      "🎉 Excellent! Correct Answer! +10 ⭐";
+
+    document.getElementById("result").style.color="#16a34a";
+
+  }
+
+  else{
+
+    clickedButton.classList.add("wrong");
+
+    buttons[q.answer].classList.add("correct");
+
+    document.getElementById("result").textContent=
+      "😊 Nice Try! Correct answer: "+q.options[q.answer];
+
+    document.getElementById("result").style.color="#dc2626";
+
+  }
+
+
+  document.getElementById("nextBtn").style.display="block";
+
+}
+
+
+/* =====================================
+   NEXT QUESTION
+   ===================================== */
+
+function nextQuestion(){
+
+  currentQuestion++;
+
+  if(currentQuestion>=quizQuestions.length){
+
+    showFinalScreen();
+
+  }
+
+  else{
+
+    showQuestion();
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  }
+
+}
+
+
+/* =====================================
+   FINAL SCREEN
+   ===================================== */
+
+function showFinalScreen(){
+
+  document.getElementById("quizCard").style.display="none";
+
+  document.getElementById("finalScreen").style.display="block";
+
+  document.getElementById("finalScore").textContent=
+    "Your Score: "+score+" / "+(quizQuestions.length*10);
+
+
+  let message="";
+
+  if(score>=900){
+
+    message="🏆 Amazing! You are a Quiz Champion!";
+
+  }
+
+  else if(score>=750){
+
+    message="🌟 Excellent Job! Keep it up!";
+
+  }
+
+  else if(score>=600){
+
+    message="👏 Great Work! You are learning well!";
+
+  }
+
+  else if(score>=400){
+
+    message="😊 Good Try! Keep practicing!";
+
+  }
+
+  else{
+
+    message="💪 Don't Give Up! Try Again!";
+
+  }
+
+
+  document.getElementById("finalMessage").textContent=message;
+
+}
+
+
+/* =====================================
+   PLAY AGAIN
+   ===================================== */
+
+function restartQuiz(){
+
+  startQuiz();
+
+}
+
+
+/* =====================================
+   START
+   ===================================== */
+
+startQuiz();
+
+</script>
+
+</body>
+</html>
